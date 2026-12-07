@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: 'pgvector/pgvector:pg16'
+    container_name: 'book-assistant-postgres'
+    restart: 'unless-stopped'
+    environment:
+      - 'POSTGRES_DB=book_assistant'
+      - 'POSTGRES_PASSWORD=bookpassword'
+      - 'POSTGRES_USER=bookuser'
+    labels:
+      - "org.springframework.boot.service-connection=postgres"
+    ports:
+      - '5432'
+
